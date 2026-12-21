@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AV Analyzer — демо отчёта по av.by</title>
+<style>
+  :root{
+    --bg:#0f1115; --panel:#161a21; --line:#252b35; --text:#e8eaee;
+    --muted:#8b93a1; --accent:#5b9dff; --accent2:#38c172; --warn:#e0a33e;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  }
+  .wrap{max-width:980px;margin:0 auto;padding:40px 20px 70px}
+  header{border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:32px}
+  .kicker{color:var(--accent);font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
+  h1{font-size:30px;line-height:1.2;margin:0 0 10px;font-weight:650}
+  h2{font-size:19px;margin:38px 0 14px;font-weight:600}
+  .sub{color:var(--muted);font-size:15px;margin:0}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .chip{border:1px solid var(--line);background:var(--panel);color:var(--muted);
+        border-radius:999px;padding:5px 12px;font-size:13px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .card .label{color:var(--muted);font-size:13px;margin-bottom:6px}
+  .card .value{font-size:24px;font-weight:650;letter-spacing:-.01em}
+  .card .note{color:var(--muted);font-size:12px;margin-top:4px}
+  table{width:100%;border-collapse:collapse;background:var(--panel);
+        border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px}
+  th,td{padding:11px 16px;text-align:left;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:500;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+  tr:last-child td{border-bottom:none}
+  td.num{text-align:right;font-variant-numeric:tabular-nums}
+  .bar{margin:10px 0}
+  .bar .top{display:flex;justify-content:space-between;font-size:14px;margin-bottom:5px}
+  .bar .top span:last-child{color:var(--muted);font-variant-numeric:tabular-nums}
+  .track{height:9px;background:#20262f;border-radius:6px;overflow:hidden}
+  .fill{height:100%;background:linear-gradient(90deg,var(--accent),#7db4ff);border-radius:6px}
+  ul.sheets{list-style:none;padding:0;margin:0;display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+  ul.sheets li{background:var(--panel);border:1px solid var(--line);border-radius:10px;
+               padding:12px 14px;font-size:14px}
+  ul.sheets li b{color:var(--accent2);font-weight:600}
+  footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);
+         color:var(--muted);font-size:13px}
+  footer a{color:var(--accent);text-decoration:none}
+  .disclaimer{background:#1d1a12;border:1px solid #3a3220;border-radius:12px;
+              padding:14px 18px;font-size:14px;color:#e7d9b6;margin-top:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">AV Analyzer · демо отчёта</div>
+    <h1>Рынок: BMW 5 серия, av.by</h1>
+    <p class="sub">Статичный срез реального отчёта сервиса. Не интерактив и не подписка — просто результат, чтобы можно было оценить его за минуту.</p>
+    <div class="chips">
+      <div class="chip">Модель: BMW 5 серия</div>
+      <div class="chip">Срез: 14.12.2026</div>
+      <div class="chip">Выборка: 2 261 объявление</div>
+      <div class="chip">Источник: публичные данные</div>
+    </div>
+  </header>
+
+  <h2>Картина рынка</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="label">Медианная цена</div>
+      <div class="value">37 983 р.</div>
+      <div class="note">среднее арифм. 52 513 р.</div>
+    </div>
+    <div class="card">
+      <div class="label">Диапазон цен</div>
+      <div class="value">1 823 — 288 363</div>
+      <div class="note">разброс в 158 раз</div>
+    </div>
+    <div class="card">
+      <div class="label">Годы выпуска</div>
+      <div class="value">1973 — 2026</div>
+      <div class="note">медианный год — 2007</div>
+    </div>
+    <div class="card">
+      <div class="label">Медианный пробег</div>
+      <div class="value">320 165 км</div>
+      <div class="note">пробег указан у всех 2 261</div>
+    </div>
+  </div>
+
+  <h2>Медиана по годам выпуска</h2>
+  <table>
+    <thead>
+      <tr><th>Год</th><th class="num">Объявлений</th><th class="num">Медиана</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>2019</td><td class="num">101</td><td class="num">86 600 р.</td></tr>
+      <tr><td>2020</td><td class="num">91</td><td class="num">107 870 р.</td></tr>
+      <tr><td>2021</td><td class="num">93</td><td class="num">120 632 р.</td></tr>
+      <tr><td>2022</td><td class="num">61</td><td class="num">125 494 р.</td></tr>
+      <tr><td>2023</td><td class="num">36</td><td class="num">147 827 р.</td></tr>
+      <tr><td>2024</td><td class="num">20</td><td class="num">202 902 р.</td></tr>
+    </tbody>
+  </table>
+  <p class="sub" style="margin-top:12px">В отчёте — та же таблица по всем годам и разрез «за что доплачивают»: год, пробег, коробка, двигатель, кузов.</p>
+
+  <h2>Коробка передач</h2>
+  <div class="bar">
+    <div class="top"><span>автомат</span><span>1 640</span></div>
+    <div class="track"><div class="fill" style="width:100%"></div></div>
+  </div>
+  <div class="bar">
+    <div class="top"><span>механика</span><span>621</span></div>
+    <div class="track"><div class="fill" style="width:37.9%"></div></div>
+  </div>
+
+  <h2>Топливо</h2>
+  <div class="bar">
+    <div class="top"><span>дизель</span><span>1 177</span></div>
+    <div class="track"><div class="fill" style="width:100%"></div></div>
+  </div>
+  <div class="bar">
+    <div class="top"><span>бензин</span><span>1 027</span></div>
+    <div class="track"><div class="fill" style="width:87.3%"></div></div>
+  </div>
+  <div class="bar">
+    <div class="top"><span>бензин (гибрид)</span><span>45</span></div>
+    <div class="track"><div class="fill" style="width:3.8%"></div></div>
+  </div>
+
+  <h2>География</h2>
+  <div class="bar">
+    <div class="top"><span>Минск</span><span>851</span></div>
+    <div class="track"><div class="fill" style="width:100%"></div></div>
+  </div>
+  <div class="bar">
+    <div class="top"><span>Гомель</span><span>155</span></div>
+    <div class="track"><div class="fill" style="width:18.2%"></div></div>
+  </div>
+  <div class="bar">
+    <div class="top"><span>Брест</span><span>142</span></div>
+    <div class="track"><div class="fill" style="width:16.7%"></div></div>
+  </div>
+  <div class="bar">
+    <div class="top"><span>Могилёв</span><span>125</span></div>
+    <div class="track"><div class="fill" style="width:14.7%"></div></div>
+  </div>
+  <div class="bar">
+    <div class="top"><span>Гродно</span><span>104</span></div>
+    <div class="track"><div class="fill" style="width:12.2%"></div></div>
+  </div>
+  <div class="bar">
+    <div class="top"><span>Витебск</span><span>85</span></div>
+    <div class="track"><div class="fill" style="width:10%"></div></div>
+  </div>
+
+  <h2>Что в полном отчёте</h2>
+  <p class="sub" style="margin-bottom:14px">Демо показывает один экран. Клиентский выпуск — файлы и разделы в чате:</p>
+  <ul class="sheets">
+    <li><b>report.pdf</b> — выводы и таблицы: рынок, модели, локации, динамика</li>
+    <li><b>report.xlsx</b> — все объявления с оценкой каждого лота и колонкой «Продавец» (компания или частное лицо)</li>
+    <li><b>14 разделов в чате</b> — только те, под которые есть данные</li>
+    <li><b>Динамика цен</b> — снимки по датам: что изменилось за период</li>
+    <li><b>Дилерская премия</b> — насколько медиана компаний выше медианы частных продавцов</li>
+    <li><b>Разбор описаний ИИ</b> — подробный режим: состояние и дефекты из текста</li>
+  </ul>
+
+  <h2>Сервис целиком</h2>
+  <p class="sub" style="margin-bottom:14px">Не подписка и не «отчёт за фикс»: клиент покупает объём объявлений, они лежат на балансе. Мониторинг входит в любой пакет.</p>
+  <table>
+    <thead>
+      <tr><th>Пакет</th><th class="num">Цена</th><th class="num">Мониторинг</th><th class="num">За 1 000</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>до 2 500 объявлений</td><td class="num">$3</td><td class="num">30 дней</td><td class="num">$1,20</td></tr>
+      <tr><td>до 10 000</td><td class="num">$10</td><td class="num">90 дней</td><td class="num">$1,00</td></tr>
+      <tr><td>до 25 000</td><td class="num">$20</td><td class="num">90 дней</td><td class="num">$0,80</td></tr>
+    </tbody>
+  </table>
+  <p class="sub" style="margin-top:12px">Бесплатно: 2 000 объявлений на старте и 3 дня мониторинга. Подробный режим — три списания за объявление (карточка + разбор описания ИИ), до 500 подробных в сутки. Оплата: Telegram Stars, криптовалюта, карта BYN. Больше слов и цифр — в <a href="https://github.com/SkapWorks/avby-analytics" style="color:var(--accent)">кейсе сервиса</a>.</p>
+
+  <div class="disclaimer">
+    Демо-срез: данные устарели и приведены как пример формы отчёта. Сервис — пет-проект и коммерческий продукт одновременно: не платформа, без SLA, поддержка best-effort. Персональные данные продавцов не публикуются, контакты не собираются, в отчётах только агрегаты.
+  </div>
+
+  <footer>
+    Подготовлено <b>AV Analyzer</b> · <a href="https://github.com/SkapWorks/avby-analytics">кейс</a> · <a href="https://t.me/av_analyzer_bot">бот</a> · Контакт: <a href="https://t.me/SkapWorks">@SkapWorks</a><br>
+    Источник данных: av.by, публичные объявления. Отчёт носит информационный характер.
+  </footer>
+
+</div>
+</body>
+</html>
